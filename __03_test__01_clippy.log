@@ -1,0 +1,116 @@
+cargo clippy --workspace --target x86_64-pc-windows-msvc -- -D warnings
+warning: `package.homepage` is redundant with `package.repository`
+  --> Cargo.toml:9:12
+   |
+ 9 | homepage = "https://github.com/eladkarako/dialog_win"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+13 | repository = "https://github.com/eladkarako/dialog_win"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `dialog_win` (manifest) generated 1 warning
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling proc-macro2 v1.0.113
+    Checking windows-link v0.101.0
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+    Checking anstyle v1.0.15
+   Compiling winnow v1.0.5
+    Checking windows-sys v0.101.0
+    Checking once_cell_polyfill v1.70.2
+    Checking utf8parse v0.2.2
+   Compiling toml_parser v1.1.7+spec-1.1.0
+    Checking anstyle-parse v1.0.1
+    Checking colorchoice v1.0.6
+    Checking is_terminal_polyfill v1.70.2
+   Compiling toml_writer v1.2.0+spec-1.1.0
+    Checking clap_lex v1.1.2
+    Checking strsim v0.11.1
+   Compiling heck v0.5.0
+    Checking anstyle-query v1.1.6
+    Checking anstyle-wincon v3.0.12
+   Compiling anyhow v1.0.105
+    Checking anstream v1.0.1
+    Checking clap_builder v4.6.10
+   Compiling syn v3.0.12
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling toml v0.5.11
+   Compiling winres v0.1.12
+   Compiling clap_derive v4.6.9
+   Compiling dialog_win v26.12.17 (C:\Users\Elad\RUSTRO~1\DIALOG~1)
+    Checking clap v4.6.10
+error: this expression creates a reference which is immediately dereferenced by the compiler
+   --> src\bindings\file.rs:651:43
+    |
+651 |                     .map(|name| join_path(&directory.trim(), name))
+    |                                           ^^^^^^^^^^^^^^^^^ help: change this to: `directory.trim()`
+    |
+    = help: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#needless_borrow
+    = note: `-D clippy::needless-borrow` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_borrow)]`
+
+error: this `if` statement can be collapsed
+    --> src\bindings\file.rs:1146:17
+     |
+1146 | /                 if hr >= 0 && !item.is_null() {
+1147 | |                     if let Ok(path) = item_path(item) {
+1148 | |                         paths.push(path);
+1149 | |                     }
+1150 | |                 }
+     | |_________________^
+     |
+     = help: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#collapsible_if
+     = note: `-D clippy::collapsible-if` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+     |
+1146 ~                 if hr >= 0 && !item.is_null()
+1147 ~                     && let Ok(path) = item_path(item) {
+1148 |                         paths.push(path);
+1149 ~                     }
+     |
+
+error: this `if` statement can be collapsed
+    --> src\bindings\file.rs:1166:9
+     |
+1166 | /         if !item.is_null() {
+1167 | |             if let Ok(path) = item_path(item) {
+1168 | |                 paths.push(path);
+1169 | |             }
+1170 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#collapsible_if
+help: collapse nested if block
+     |
+1166 ~         if !item.is_null()
+1167 ~             && let Ok(path) = item_path(item) {
+1168 |                 paths.push(path);
+1169 ~             }
+     |
+
+error: this `if` statement can be collapsed
+   --> src\bindings\font.rs:370:5
+    |
+370 | /     if options.height.is_none() {
+371 | |         if let Some(points) = options.size {
+372 | |             font.lfheight = height_from_points(points);
+373 | |         }
+374 | |     }
+    | |_____^
+    |
+    = help: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+370 ~     if options.height.is_none()
+371 ~         && let Some(points) = options.size {
+372 |             font.lfheight = height_from_points(points);
+373 ~         }
+    |
+
+error: could not compile `dialog_win` (bin "dialog_win") due to 4 previous errors

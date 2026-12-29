@@ -1,0 +1,6 @@
+26.12.30
+* extending dialogs (first used JSON for the result: button clicked, text returned), new uses plain STDOUT for text returned, STDERR for line-based information.
+* tried to add almost any variation of dialogs available through window api. including old ones.
+
+26.12.7
++ initial.

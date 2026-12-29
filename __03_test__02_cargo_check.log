@@ -1,0 +1,15 @@
+cargo check --workspace --target x86_64-pc-windows-msvc
+warning: `package.homepage` is redundant with `package.repository`
+  --> Cargo.toml:9:12
+   |
+ 9 | homepage = "https://github.com/eladkarako/dialog_win"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+13 | repository = "https://github.com/eladkarako/dialog_win"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `dialog_win` (manifest) generated 1 warning
+   Compiling dialog_win v26.12.17 (C:\Users\Elad\RUSTRO~1\DIALOG~1)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.55s

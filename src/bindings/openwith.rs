@@ -6,7 +6,10 @@ use super::{Report, State, hresult_text, to_wide};
 unsafe extern "system" {
     // The export carries no `W` suffix: `OPENASINFO` always
     // uses wide characters.
-    fn SHOpenWithDialog(posi: *const OpenAsInfoW) -> i32;
+    fn SHOpenWithDialog(
+        hwndparent: isize,
+        posi: *const OpenAsInfoW,
+    ) -> i32;
 }
 
 /// `OPENASINFO`, the structure behind `SHOpenWithDialog`.
@@ -160,7 +163,7 @@ pub fn show_open_with(
         oaifinflags: flags,
     };
 
-    let hr = unsafe { SHOpenWithDialog(&request) };
+    let hr = unsafe { SHOpenWithDialog(0, &request) };
 
     if hr == CANCELLED {
         return Ok(OpenWithResult {
